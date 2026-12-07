@@ -28,10 +28,10 @@ O pacote inclui um Codex compatível. Se preferir execução via npm, copie a co
 
 ## Configurar Devin
 
-Instale o Devin CLI pelo [guia oficial](https://docs.devin.ai/pt-BR/cli/getting-started/quickstart). Verifique a versão e autentique no terminal:
+Instale o Devin CLI pelo [guia oficial](https://docs.devin.ai/pt-BR/cli). Verifique a versão e autentique no terminal:
 
 ```sh
-devin --version
+devin version
 devin auth login
 devin auth status
 java -cp 'target/classes:target/dependency/*' lab.acp.Experiments 01 config/devin.example.properties
