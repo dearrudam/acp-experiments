@@ -1,0 +1,6 @@
+/target/
+/config/*.local.properties
+/workspaces/*
+!/workspaces/.gitkeep
+.env
+*.log
