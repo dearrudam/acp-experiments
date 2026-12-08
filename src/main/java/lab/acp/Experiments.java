@@ -125,7 +125,7 @@ public final class Experiments {
                     var caps = client.getAgentCapabilities();
                     restart = caps.supportsLoadSession() || caps.supportsResumeSession();
                 }
-                case "07" -> prompt(client, session, "Responda com ACP interoperável. Não execute ferramentas.");
+                case "07" -> prompt(client, session, "Responda com o texto puro \"ACP interoperável\". Não execute ferramentas.");
                 default -> throw new IllegalArgumentException("Experimento inválido: " + experiment);
             }
         } finally {
@@ -224,7 +224,7 @@ public final class Experiments {
     private static void showUpdate(SessionNotification notification, PrintStream output) {
         switch (notification.update()) {
             case AgentMessageChunk chunk when chunk.content() instanceof TextContent text ->
-                    output.print(printable(text.text()));
+                    output.printf("%nAgentMessageChunk: %s%n", printable(text.text()));
             case ToolCall call -> output.printf("%nTool call %s: %s%n",
                     printable(call.toolCallId()), printable(call.title()));
             case ToolCallUpdateNotification update -> output.printf("%nTool update %s: %s%n",
