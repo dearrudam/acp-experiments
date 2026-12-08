@@ -1,0 +1,15 @@
+# Experimentos ACP
+
+Compile conforme o [README](../../README.md). Para cada linha, passe o número e o caminho do perfil como argumentos a `lab.acp.Experiments`. 02–07 exigem um agente autenticado. Use um terminal para decidir permissões em 04 e 05.
+
+| Nº | Objetivo e hipótese | Procedimento e expectativa | Resultado observado e próximo passo |
+|---|---|---|---|
+| 01 | Negociar um protocolo em comum e descobrir capacidades. | Execute com cada perfil. Confira versão, capacidades e métodos de login impressos. | Codex ACP 2.13.0 negociou ACP 1 com o adaptador instalado e um `CODEX_HOME` isolado e gravável. Anunciou `api-key` e `chat-gpt`. Repetir com Devin. |
+| 02 | Verificar se o agente preserva contexto na sessão. | O primeiro prompt define `UNIPDS-ACP-42`. Compare a resposta seguinte e os stop reasons. | A simulação confirmou dois prompts para o mesmo ID. O Codex exigiu autenticação em `session/new`. Repetir autenticado e verificar o código devolvido. |
+| 03 | Observar mensagens incrementais e eventos de ferramentas. | Peça uma listagem somente leitura do workspace e confira a sequência de mensagens e eventos. | A simulação entregou a mensagem antes do stop reason. Comparar a sequência e os tipos com agentes reais autenticados. Cada agente decide se chama uma ferramenta. |
+| 04 | Verificar se a decisão do usuário volta ao agente. | Rode em TTY. Se o agente solicitar autorização para listar o diretório, faça execuções escolhendo aprovação única, recusa e Enter. | O teste enviou respostas ACP de aprovação, recusa e cancelamento ao agente simulado. A política interna do agente pode permitir a listagem sem emitir `session/request_permission`. |
+| 05 | Verificar uma alteração local produzida pelo agente. | Execute e confira se o Java encontra `acp-observation.txt` no diretório mostrado e valida o conteúdo. | Um subprocesso Java simulado via stdio criou o arquivo no diretório da execução. O cliente verificou o arquivo e o conteúdo. Repetir com escrita permitida no sandbox do agente real. |
+| 06 | Distinguir o turno cancelado da persistência da sessão. | Observe a razão do segundo prompt e o temporizador. Com `loadSession` ou `resume`, o cliente reinicia o subprocesso, abre a sessão anterior no mesmo workspace e pergunta por `RECONNECT-42`. Usa `load` se ambas estiverem disponíveis. Encerra a sessão se `close` for anunciado. | A simulação confirmou `session/cancel` e `cancelled`. O Codex anunciou `load`, `resume` e `close`. A persistência e o contexto após reconexão ficam para a execução autenticada. Um turno que termina antes do temporizador pode devolver `end_turn`. |
+| 07 | Comparar os agentes sem trocar código. | Execute duas vezes, mudando só o perfil. Compare handshake, eventos, resposta e stop reason. | Há handshake real do Codex. Ainda falta uma execução autenticada em ambos os agentes para confirmar interoperabilidade. |
+
+No 05, o processo usa o próprio mecanismo de escrita. O cliente Java valida o resultado e evita seguir um symlink como arquivo observado. Isso evidencia a mudança no workspace. A mediação de operações pelo cliente via `fs/*` e `terminal/*` permanece como trabalho futuro.
